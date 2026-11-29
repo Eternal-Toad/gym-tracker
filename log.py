@@ -4,6 +4,10 @@ def calc_volume(weight, reps, sets):
 def save_lift (today, lift, weight, reps, sets, volume):
     with open("savedlifts.txt", "a") as file:
         file.write (f"{today} | {lift} | {weight}lbs x reps {reps} x sets {sets} | {volume}lbs\n")
+def show_history():
+    print("=== your history ===")
+    with open("savedlifts.txt", "r") as file:
+        print(file.read())
 today = date.today()
 print(f"today is {today}")
 logs = 0
@@ -27,6 +31,4 @@ while True:
     save_lift (today, lift, weight, reps, sets, volume)
 print(f"you logged {logs} lifts today.\n")
 print(f"your total volume is {total_volume}\n")
-print("=== your history ===")
-with open("savedlifts.txt", "r") as file:
-    print(file.read())
+show_history()
