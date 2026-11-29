@@ -13,3 +13,4 @@ total volume shows how much weight you lifted throughout your entire lift
 what save_lift function does is it saves each lift right after your done typing it, it saves everything to the file.
 what the box logs does is it shows how many lifts you did in one session
 and what calc_volume does weight times reps times sets for a single lift. then repeats until your done
+show_history() shows everything that is saved in savedlifts.txt and thats also the reason why theres nothing in the paratheneses because everything thats already saved is in the savedlifts.txt file
