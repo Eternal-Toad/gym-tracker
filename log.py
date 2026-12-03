@@ -1,3 +1,4 @@
+import  sqlite3 
 from datetime import date
 def calc_volume(weight, reps, sets):
     return(weight * reps * sets)
@@ -9,6 +10,7 @@ def show_history():
     with open("savedlifts.txt", "r") as file:
         print(file.read())
 today = date.today()
+db = sqlite3.connect("lifts.db")
 print(f"today is {today}")
 logs = 0
 total_volume = 0
