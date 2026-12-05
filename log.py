@@ -11,6 +11,7 @@ def show_history():
         print(file.read())
 today = date.today()
 db = sqlite3.connect("lifts.db")
+db.execute("CREATE TABLE IF NOT EXISTS LIFTS (date TEXT, lift TEXT, weight INTEGER, reps INTEGER, sets INTEGER, volume INTEGER)")
 print(f"today is {today}")
 logs = 0
 total_volume = 0
