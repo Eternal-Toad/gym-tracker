@@ -5,6 +5,8 @@ def calc_volume(weight, reps, sets):
 def save_lift (today, lift, weight, reps, sets, volume):
     with open("savedlifts.txt", "a") as file:
         file.write (f"{today} | {lift} | {weight}lbs x reps {reps} x sets {sets} | {volume}lbs\n")
+    db.execute("INSERT INTO LIFTS (date, lift, weight, reps, sets, volume) VALUES (?, ?, ?, ?, ?, ?)", (today, lift, weight, reps, sets, volume))
+    db.commit()
 def show_history():
     print("=== your history ===")
     with open("savedlifts.txt", "r") as file:
